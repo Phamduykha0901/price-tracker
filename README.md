@@ -5,6 +5,8 @@ so sánh giá giữa các cửa hàng, phân tích biến động giá và hiể
 
 Luồng xử lý: Nguồn dữ liệu → Thu thập → Làm sạch/xử lý → SQLite → Phân tích → Trực quan hóa (Plotly) → Streamlit
 
+Ứng dụng online: https://price-tracker-ndurop7utqqeyd4qdgf7ph.streamlit.app/
+
 ## 1. Cài đặt
 
 Yêu cầu Python 3.10 trở lên. Đã chạy thử với Streamlit 1.45 và bản mới nhất, pandas 2.x và 3.x.
@@ -160,17 +162,22 @@ price_tracker/
 ├── processing/            # cleaning.py (kiểm tra, làm sạch), stats.py (thống kê, bất thường, xu hướng)
 ├── visualization/         # charts.py (biểu đồ Plotly dùng chung một template)
 ├── views/                 # mỗi trang một file có hàm render(), helpers.py chứa hàm dùng chung
-├── data/                  # sample_template.csv (file mẫu), nơi lưu price_tracker.db
+├── data/                  # sample_template.csv (file mẫu), du_lieu_shopee.xlsx, nơi lưu price_tracker.db
 └── tests/                 # pytest
 ```
 
-## 9. Triển khai lên Internet (không bắt buộc)
+## 9. Triển khai lên Internet
 
-Có thể đưa lên Streamlit Community Cloud: đẩy thư mục dự án lên GitHub, tạo app mới, chọn file chính là `app.py`.
-Lưu ý: trên dịch vụ này file SQLite không được giữ lâu dài, khi ứng dụng khởi động lại thì dữ liệu mất.
-Nếu muốn có sẵn dữ liệu khi demo, nhập lại bằng file CSV sau khi triển khai, hoặc đưa file `data/price_tracker.db`
-vào repository (xóa dòng `data/*.db` trong `.gitignore`).
+Ứng dụng đã được triển khai trên Streamlit Community Cloud:
 
+- Ứng dụng online: https://price-tracker-ndurop7utqqeyd4qdgf7ph.streamlit.app/
+- Mã nguồn (GitHub): https://github.com/Phamduykha0901/price-tracker
+
+Lưu ý khi sử dụng bản online:
+
+- Nếu ứng dụng đang "ngủ" do lâu không có người truy cập, bấm nút "Yes, get this app back up!" và đợi 1-2 phút.
+- File SQLite không được giữ lâu dài trên dịch vụ này, nên dữ liệu nhập thêm sẽ mất khi ứng dụng khởi động lại.
+  Dữ liệu Shopee của nhóm có sẵn trong `data/price_tracker.db` nên ứng dụng luôn có dữ liệu khi mở.
 ## 10. Một số lưu ý
 
 - Giá dạng `12.500` được hiểu là 12.500 (dấu chấm ngăn cách hàng nghìn, theo cách viết của Việt Nam).
