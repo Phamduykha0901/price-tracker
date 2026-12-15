@@ -1,0 +1,6 @@
+﻿# FILE MAU de nhap lieu - KHONG PHAI du lieu thuc te. Cac dong bat dau bang # se bi bo qua khi nhap.
+# Cot bat buoc: product_name, store_name, price. Cot tuy chon: brand, category, collected_at (YYYY-MM-DD HH:MM:SS)
+# Hay xoa 2 dong vi du ben duoi (bat dau bang [MAU]) va thay bang du lieu thu thap thuc te cua nhom.
+product_name,brand,category,store_name,price,collected_at
+[MAU] Ten san pham 1,Ten thuong hieu,Ten danh muc,Ten cua hang A,100000,2026-01-01 08:00:00
+[MAU] Ten san pham 1,Ten thuong hieu,Ten danh muc,Ten cua hang B,110000,2026-01-01 08:00:00

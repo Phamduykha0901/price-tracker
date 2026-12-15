@@ -1,0 +1,87 @@
+:root {
+    --primary: #0f766e;
+    --primary-dark: #115e59;
+    --primary-soft: #e6f4f1;
+    --border: #e2e8f0;
+    --muted: #64748b;
+    --text: #1e293b;
+}
+
+/* bố cục chung */
+[data-testid="stHeader"] { background: transparent; }
+.block-container { padding-top: 2.4rem; padding-bottom: 3rem; max-width: 1240px; }
+h1 { font-size: 1.85rem !important; font-weight: 700 !important; letter-spacing: -0.01em; color: var(--text); padding-bottom: 0.15rem; }
+h2, h3, h4 { color: var(--text); font-weight: 650; }
+[data-testid="stCaptionContainer"] { color: var(--muted); }
+hr { margin: 1.4rem 0; }
+
+/* sidebar */
+[data-testid="stSidebar"] { border-right: 1px solid var(--border); }
+.brand { display: flex; align-items: center; gap: 0.75rem; padding: 0.4rem 0.25rem 1.1rem 0.25rem; }
+.brand-logo {
+    width: 40px; height: 40px; border-radius: 10px; background: var(--primary); color: #fff;
+    display: flex; align-items: center; justify-content: center; font-weight: 700; letter-spacing: 0.02em;
+}
+.brand-name { font-weight: 700; font-size: 1.05rem; color: var(--text); line-height: 1.2; }
+.brand-sub { font-size: 0.78rem; color: var(--muted); }
+.sidebar-note { font-size: 0.8rem; color: var(--muted); padding: 1rem 0.5rem 0 0.5rem; border-top: 1px solid var(--border); margin-top: 1rem; }
+
+/* Menu điều hướng: ẩn nút tròn, mục đang chọn nổi bật, có icon Material */
+[data-testid="stSidebar"] [data-testid="stRadioGroup"] { gap: 0.2rem; }
+[data-testid="stSidebar"] label[data-testid="stRadioOption"] {
+    width: 100%; padding: 0.55rem 0.8rem; border-radius: 10px; cursor: pointer; transition: background 0.15s;
+}
+[data-testid="stSidebar"] label[data-testid="stRadioOption"]:hover { background: #f1f5f9; }
+[data-testid="stSidebar"] label[data-testid="stRadioOption"] > div > div:first-child { display: none; }
+[data-testid="stSidebar"] label[data-testid="stRadioOption"] p { font-size: 0.95rem; color: #475569; display: flex; align-items: center; gap: 0.65rem; }
+[data-testid="stSidebar"] label[data-testid="stRadioOption"][data-selected="true"] { background: var(--primary-soft); }
+[data-testid="stSidebar"] label[data-testid="stRadioOption"][data-selected="true"] p { color: var(--primary-dark); font-weight: 650; }
+[data-testid="stSidebar"] label[data-testid="stRadioOption"] p::before {
+    font-family: "Material Symbols Rounded"; font-weight: normal; font-size: 1.3rem; line-height: 1;
+    font-feature-settings: "liga"; -webkit-font-feature-settings: "liga"; color: #94a3b8;
+}
+[data-testid="stSidebar"] label[data-testid="stRadioOption"][data-selected="true"] p::before { color: var(--primary); }
+[data-testid="stSidebar"] [data-testid="stRadioGroup"] > div:nth-child(1) p::before { content: "dashboard"; }
+[data-testid="stSidebar"] [data-testid="stRadioGroup"] > div:nth-child(2) p::before { content: "inventory_2"; }
+[data-testid="stSidebar"] [data-testid="stRadioGroup"] > div:nth-child(3) p::before { content: "cloud_upload"; }
+[data-testid="stSidebar"] [data-testid="stRadioGroup"] > div:nth-child(4) p::before { content: "compare_arrows"; }
+[data-testid="stSidebar"] [data-testid="stRadioGroup"] > div:nth-child(5) p::before { content: "show_chart"; }
+[data-testid="stSidebar"] [data-testid="stRadioGroup"] > div:nth-child(6) p::before { content: "analytics"; }
+[data-testid="stSidebar"] [data-testid="stRadioGroup"] > div:nth-child(7) p::before { content: "notifications_active"; }
+
+/* card (container có viền): nền trắng, bo góc, bóng nhẹ */
+[data-testid="stLayoutWrapper"] > [data-testid="stVerticalBlock"],
+[data-testid="stForm"] {
+    background: #ffffff;
+    border: 1px solid var(--border) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 1px 3px rgba(16, 24, 40, 0.06), 0 1px 2px rgba(16, 24, 40, 0.04);
+    padding: 1rem 1.1rem;
+}
+
+/* chỉ số */
+[data-testid="stMetric"] { background: transparent; padding: 0.1rem 0.2rem; }
+[data-testid="stMetricLabel"] { color: var(--muted); font-size: 0.85rem; }
+[data-testid="stMetricValue"] { font-size: 1.65rem; font-weight: 700; color: var(--text); }
+
+/* badge */
+.badge { display: inline-block; padding: 0.15rem 0.65rem; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
+.badge-success { background: #dcfce7; color: #166534; }
+.badge-warning { background: #fef3c7; color: #92400e; }
+.badge-muted { background: #f1f5f9; color: #475569; }
+.badge-info { background: #dbeafe; color: #1e40af; }
+
+/* ô nhập, nút */
+[data-testid="InputInstructions"] { display: none; }
+.stButton > button, .stDownloadButton > button, [data-testid="stFormSubmitButton"] > button { border-radius: 8px; font-weight: 600; }
+
+/* tabs */
+[data-baseweb="tab-list"] { gap: 0.4rem; }
+[data-baseweb="tab"] { font-weight: 600; }
+
+/* việt hóa khung tải file (ẩn chữ tiếng Anh, thay bằng chữ tiếng Việt) */
+[data-testid="stFileUploaderDropzone"] { border-radius: 12px; border: 1.5px dashed #94a3b8; background: #f8fafc; padding: 1.1rem 1.25rem; }
+[data-testid="stFileUploaderDropzone"] button [data-testid="stMarkdownContainer"] p { font-size: 0; }
+[data-testid="stFileUploaderDropzone"] button [data-testid="stMarkdownContainer"] p::after { content: "Chọn file"; font-size: 0.9rem; }
+[data-testid="stFileUploaderDropzoneInstructions"] span { font-size: 0; }
+[data-testid="stFileUploaderDropzoneInstructions"] span::after { content: "Kéo thả file vào đây hoặc bấm Chọn file. Tối đa 200MB mỗi file, định dạng CSV hoặc XLSX"; font-size: 0.85rem; color: var(--muted); }
