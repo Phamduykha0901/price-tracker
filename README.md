@@ -89,10 +89,9 @@ Tránh trùng lặp khi cập nhật: nếu giá mới bằng giá gần nhất 
 bảng `price_history` có ràng buộc UNIQUE (product_id, store_id, collected_at).
 
 ### Nguồn dữ liệu của nhóm
-
 | Nguồn | Hình thức | Mô tả | Thời gian thu thập | Số bản ghi |
 |---|---|---|---|---|
-| Shopee (shopee.vn) | Ghi giá thủ công từ trang sản phẩm, có ảnh chụp màn hình từng lần ghi | Giá chuột không dây của 7 sản phẩm tại 17 shop (19 trang sản phẩm) | 08/12/2026, lượt 1 từ 18:24 đến 18:39, lượt 2 từ 21:04 đến 21:15 | 38 dòng ghi, trong đó 20 bản ghi được lưu vào CSDL (18 dòng giá không đổi bị bỏ qua) |
+| Shopee (shopee.vn) | Ghi giá thủ công từ trang sản phẩm, có ảnh chụp màn hình từng lần ghi | Giá chuột không dây của 7 sản phẩm tại 17 shop (19 trang sản phẩm) | 3 lượt: lượt 1 ngày 08/12/2026 từ 18:24 đến 18:39, lượt 2 ngày 08/12/2026 từ 21:04 đến 21:15, lượt 3 ngày 11/12/2026 từ 16:54 đến 17:13 | 57 dòng ghi, trong đó 25 bản ghi được lưu vào CSDL (32 dòng giá không đổi bị bỏ qua) |
 
 Dataset nằm ở `data/du_lieu_shopee.xlsx` (sheet `Du_lieu` là dữ liệu, sheet `Nguon_du_lieu` là danh sách shop kèm link).
 Cột `ten_anh` ghi tên file ảnh chụp màn hình tương ứng, ảnh được lưu riêng bên ngoài mã nguồn. Để nạp vào ứng dụng:
@@ -115,14 +114,18 @@ Cột `note` ghi loại shop (Mall hoặc thường), tình trạng flash sale v
 
 Hạn chế của dữ liệu:
 
-- Chỉ có 2 lượt ghi trong cùng một ngày (cách nhau khoảng 2,5 giờ). 18 trên 19 trang sản phẩm giá không đổi giữa hai lượt,
-  nên lịch sử giá, xu hướng và phát hiện giá bất thường theo thời gian (cần từ 4 lần ghi giá khác nhau) gần như chưa có dữ liệu.
-  Các chức năng so sánh giá giữa các shop, dashboard, cảnh báo giá và phát hiện giá bất thường giữa các cửa hàng hoạt động đầy đủ.
+- Chỉ có 3 lượt ghi (2 lượt cùng ngày 08/12, lượt 3 cách 3 ngày vào 11/12). 13 trên 19 trang sản phẩm giá không đổi qua cả ba lượt,
+  6 trang có 2 mức giá. Chưa có cặp sản phẩm - shop nào đủ 4 lần ghi giá khác nhau nên xu hướng và phát hiện giá bất thường
+  theo thời gian (cần từ 4 lần ghi giá khác nhau) vẫn chưa đủ dữ liệu. Các chức năng so sánh giá giữa các shop, dashboard,
+  lịch sử giá, cảnh báo giá và phát hiện giá bất thường giữa các cửa hàng hoạt động đầy đủ.
   Ví dụ với ngưỡng 30%, hệ thống phát hiện TechZone Store HCM bán INPHIC F1S giá 255.000, cao hơn trung vị giá của sản phẩm
-  này (169.000) khoảng 51%. Cửa hàng này đang flash sale nên đây vẫn là giá hiển thị thật.
+  này (159.000) khoảng 60%, và KIM LONG MALL SHOP bán Logitech M331 giá 459.000, cao hơn trung vị (349.670) khoảng 31%.
+  Các giá này vẫn là giá hiển thị thật trên trang (TechZone flash sale ở lượt 1-2, Kim Long là Shopee Mall).
 - 4 trang sản phẩm hiển thị giá sau voucher (Inphic VN, MLocal Vietnam Store ở lượt 1, MÁY TÍNH VIỆT PHONG, An Khang_Computer)
-  và 4 trang đang flash sale (Inphic VN, TechZone Store HCM, GearNova, LOGI Pro Gear), nên giá giữa các shop không hoàn toàn cùng điều kiện.
-- MLocal Vietnam Store (Acer M155) có giá 219.000 ở lượt 1 và 229.000 ở lượt 2. Mức tăng 10.000đ này do cách trang hiển thị
+  và có trang đang flash sale hoặc Siêu Sale Sinh Nhật, nên giá giữa các shop không hoàn toàn cùng điều kiện.
+- 5 lần giảm giá ở lượt 3 đều xảy ra khi trang có chương trình khuyến mãi 12.12 (flash sale, Siêu Sale Sinh Nhật hoặc voucher),
+  nên là giá khuyến mãi tại thời điểm xem, chưa chắc là giá niêm yết giảm lâu dài.
+- MLocal Vietnam Store (Acer M155) có giá 219.000 ở lượt 1 và 229.000 từ lượt 2 trở đi. Mức tăng 10.000đ này do cách trang hiển thị
   (lượt 1 hiện giá sau voucher, lượt 2 không hiện) nên không phải giá thực sự tăng.
 
 ## 6. Cơ sở dữ liệu
@@ -178,6 +181,7 @@ Lưu ý khi sử dụng bản online:
 - Nếu ứng dụng đang "ngủ" do lâu không có người truy cập, bấm nút "Yes, get this app back up!" và đợi 1-2 phút.
 - File SQLite không được giữ lâu dài trên dịch vụ này, nên dữ liệu nhập thêm sẽ mất khi ứng dụng khởi động lại.
   Dữ liệu Shopee của nhóm có sẵn trong `data/price_tracker.db` nên ứng dụng luôn có dữ liệu khi mở.
+
 ## 10. Một số lưu ý
 
 - Giá dạng `12.500` được hiểu là 12.500 (dấu chấm ngăn cách hàng nghìn, theo cách viết của Việt Nam).
